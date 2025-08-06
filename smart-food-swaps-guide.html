@@ -1,0 +1,2118 @@
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Health Food Swaps Guide - My Gym Wish Weight Loss Challenge</title>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .legend {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .legend h3 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .legend-item {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .meal-section {
+            margin-bottom: 50px;
+        }
+        
+        .meal-title {
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .meal-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .swap-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .swap-table th {
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+            color: white;
+            padding: 20px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .swap-table td {
+            padding: 20px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+        
+        .swap-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .food-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .calories {
+            font-weight: 700;
+            font-size: 16px;
+            color: #2d3748;
+        }
+        
+        .calories-savings {
+            font-weight: 800;
+            font-size: 18px;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 25px;
+            text-align: center;
+            min-width: 80px;
+            display: inline-block;
+        }
+        
+        .benefits {
+            font-size: 14px;
+            color: #4a5568;
+            line-height: 1.4;
+        }
+        
+        /* Heat map colors based on calorie savings */
+        .savings-90-100 { background: linear-gradient(135deg, #c53030 0%, #e53e3e 100%); }
+        .savings-80-89 { background: linear-gradient(135deg, #dd6b20 0%, #ed8936 100%); }
+        .savings-70-79 { background: linear-gradient(135deg, #d69e2e 0%, #ecc94b 100%); color: #2d3748; }
+        .savings-60-69 { background: linear-gradient(135deg, #38a169 0%, #48bb78 100%); }
+        .savings-50-59 { background: linear-gradient(135deg, #319795 0%, #4fd1c7 100%); }
+        .savings-40-49 { background: linear-gradient(135deg, #3182ce 0%, #4299e1 100%); }
+        .savings-30-39 { background: linear-gradient(135deg, #553c9a 0%, #667eea 100%); }
+        .savings-20-29 { background: linear-gradient(135deg, #805ad5 0%, #9f7aea 100%); }
+        .savings-10-19 { background: linear-gradient(135deg, #a0aec0 0%, #cbd5e0 100%); color: #2d3748; }
+        
+        /* Row heat map background */
+        .row-90-100 { background: linear-gradient(90deg, rgba(197,48,48,0.1) 0%, rgba(229,62,62,0.05) 100%); }
+        .row-80-89 { background: linear-gradient(90deg, rgba(221,107,32,0.1) 0%, rgba(237,137,54,0.05) 100%); }
+        .row-70-79 { background: linear-gradient(90deg, rgba(214,158,46,0.1) 0%, rgba(236,201,75,0.05) 100%); }
+        .row-60-69 { background: linear-gradient(90deg, rgba(56,161,105,0.1) 0%, rgba(72,187,120,0.05) 100%); }
+        .row-50-59 { background: linear-gradient(90deg, rgba(49,151,149,0.1) 0%, rgba(79,209,199,0.05) 100%); }
+        .row-40-49 { background: linear-gradient(90deg, rgba(49,130,206,0.1) 0%, rgba(66,153,225,0.05) 100%); }
+        .row-30-39 { background: linear-gradient(90deg, rgba(85,60,154,0.1) 0%, rgba(102,126,234,0.05) 100%); }
+        .row-20-29 { background: linear-gradient(90deg, rgba(128,90,213,0.1) 0%, rgba(159,122,234,0.05) 100%); }
+        
+        .toggle-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .toggle-btn {
+            padding: 12px 24px;
+            background: #e2e8f0;
+            color: #4a5568;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-btn.active {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            color: white;
+        }
+        
+        .toggle-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .swap-table {
+                font-size: 12px;
+            }
+            
+            .swap-table th, .swap-table td {
+                padding: 10px 8px;
+            }
+            
+            .food-image {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+        /* Responsive container */
+            .table-container {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                margin-bottom: 2rem;
+            }
+            
+            /* Force table to not exceed container */
+            .swap-table {
+                width: 100%;
+                min-width: 800px;
+                border-collapse: collapse;
+            }
+            
+            .swap-table th, .swap-table td {
+                white-space: nowrap;
+                text-align: left;
+                padding: 8px 12px;
+            }
+            
+            @media screen and (max-width: 768px) {
+                .swap-table {
+                    font-size: 14px;
+                }
+            
+                .meal-title h2 {
+                    font-size: 1.25rem;
+                }
+            }
+    </style>
+
+<style>
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 2rem;
+}
+.swap-table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+}
+.swap-table th, .swap-table td {
+    white-space: nowrap;
+    text-align: left;
+    padding: 8px 12px;
+}
+@media screen and (max-width: 768px) {
+    .swap-table {
+        font-size: 14px;
+    }
+    .meal-title h2 {
+        font-size: 1.25rem;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>🔥 Smart Food Swaps Guide</h1>
+<p>My Gym Wish Weight Loss Challenge</p>
+</div>
+<div class="content">
+<div class="legend">
+<h3>🎯 Calorie Savings Heat Map</h3>
+<p style="margin-bottom: 20px; color: #4a5568;">Higher percentages = Better swaps for faster results!</p>
+<div class="legend-items">
+<span class="legend-item savings-90-100">90-100%</span>
+<span class="legend-item savings-80-89">80-89%</span>
+<span class="legend-item savings-70-79">70-79%</span>
+<span class="legend-item savings-60-69">60-69%</span>
+<span class="legend-item savings-50-59">50-59%</span>
+<span class="legend-item savings-40-49">40-49%</span>
+<span class="legend-item savings-30-39">30-39%</span>
+<span class="legend-item savings-20-29">20-29%</span>
+</div>
+</div>
+<div class="toggle-buttons">
+<button class="toggle-btn active" onclick="showMeal('all')">Show All</button>
+<button class="toggle-btn" onclick="showMeal('breakfast')">🌅 Breakfast</button>
+<button class="toggle-btn" onclick="showMeal('lunch')">🥗 Lunch</button>
+<button class="toggle-btn" onclick="showMeal('dinner')">🍽️ Dinner</button>
+<button class="toggle-btn" onclick="showMeal('snacks')">🍎 Snacks</button>
+</div>
+<!-- BREAKFAST SECTION -->
+<div class="meal-section" id="breakfast">
+<div class="meal-title">
+<div class="meal-icon">🌅</div>
+<h2>Breakfast Swaps</h2>
+</div>
+<div class="table-container">
+<table class="swap-table">
+<thead>
+<tr>
+<th>Instead Of</th>
+<th></th>
+<th>Calories</th>
+<th>Try Instead</th>
+<th></th>
+<th>Calories</th>
+<th>Benefits</th>
+<th>% Saved</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-90-100">
+<td>Starbucks Venti Frappuccino</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#D2691E);">☕</div></td>
+<td class="calories">500</td>
+<td>Black Coffee with Cinnamon</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#2F4F4F,#696969);">☕</div></td>
+<td class="calories">5</td>
+<td class="benefits">Zero sugar, metabolism boost, antioxidants</td>
+<td><span class="calories-savings savings-90-100">99%</span></td>
+</tr>
+<tr class="row-90-100">
+<td>IHOP Pancake Stack (4 pancakes)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F4A460);">🥞</div></td>
+<td class="calories">900</td>
+<td>Protein Pancakes (2 small)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFB6C1,#FFF0F5);">🥞</div></td>
+<td class="calories">180</td>
+<td class="benefits">25g protein, fiber, blood sugar stable</td>
+<td><span class="calories-savings savings-80-89">80%</span></td>
+</tr>
+<tr class="row-70-79">
+<td>McDonald's Big Breakfast</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#F4A460);">🍳</div></td>
+<td class="calories">750</td>
+<td>Veggie Scramble (2 eggs)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#90EE90);">🥬</div></td>
+<td class="calories">180</td>
+<td class="benefits">High protein, vegetables, no processed meat</td>
+<td><span class="calories-savings savings-70-79">76%</span></td>
+</tr>
+<tr class="row-70-79">
+<td>Large Blueberry Muffin</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#DEB887);">🧁</div></td>
+<td class="calories">500</td>
+<td>2 Scrambled Eggs</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFD700,#FFF8DC);">🥚</div></td>
+<td class="calories">140</td>
+<td class="benefits">High protein, healthy fats, keeps you full longer</td>
+<td><span class="calories-savings savings-70-79">72%</span></td>
+</tr>
+<tr class="row-70-79">
+<td>Whole Milk (1 cup)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFF8DC,#F5F5F5);">🥛</div></td>
+<td class="calories">150</td>
+<td>Unsweetened Almond Milk (1 cup)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5DEB3,#FFF8DC);">🥛</div></td>
+<td class="calories">40</td>
+<td class="benefits">Lower calories, vitamin E, lactose-free</td>
+<td><span class="calories-savings savings-70-79">73%</span></td>
+</tr>
+<tr class="row-70-79">
+<td>Dunkin' Glazed Donut</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F4A460);">🍩</div></td>
+<td class="calories">260</td>
+<td>Hard-boiled Egg with Toast</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFD700,#F5DEB3);">🥚</div></td>
+<td class="calories">150</td>
+<td class="benefits">Protein, complex carbs, sustained energy</td>
+<td><span class="calories-savings savings-40-49">42%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>Bagel with Cream Cheese</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F5DEB3);">🥯</div></td>
+<td class="calories">450</td>
+<td>Ezekiel Toast with Avocado</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#ADFF2F);">🥑</div></td>
+<td class="calories">180</td>
+<td class="benefits">Healthy fats, fiber, complete proteins</td>
+<td><span class="calories-savings savings-60-69">60%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>French Toast (3 slices)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#F0E68C);">🍞</div></td>
+<td class="calories">450</td>
+<td>Overnight Oats with Berries</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#8B008B);">🥣</div></td>
+<td class="calories">180</td>
+<td class="benefits">Fiber, antioxidants, prep-ahead convenience</td>
+<td><span class="calories-savings savings-60-69">60%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>Sugary Cereal (1 cup)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF69B4,#FFB6C1);">🥣</div></td>
+<td class="calories">300</td>
+<td>Greek Yogurt with Berries</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFF8DC,#E6E6FA);">🫐</div></td>
+<td class="calories">120</td>
+<td class="benefits">20g protein, probiotics, antioxidants</td>
+<td><span class="calories-savings savings-60-69">60%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Breakfast Burrito (large)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#F4A460);">🌯</div></td>
+<td class="calories">600</td>
+<td>Egg White Veggie Wrap</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5F5F5,#90EE90);">🌯</div></td>
+<td class="calories">250</td>
+<td class="benefits">High protein, vegetables, portion control</td>
+<td><span class="calories-savings savings-50-59">58%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Croissant</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#F0E68C);">🥐</div></td>
+<td class="calories">280</td>
+<td>English Muffin</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F5DEB3);">🍞</div></td>
+<td class="calories">130</td>
+<td class="benefits">Less butter, whole grains available</td>
+<td><span class="calories-savings savings-50-59">54%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Waffles with Syrup (2)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#F4A460);">🧇</div></td>
+<td class="calories">400</td>
+<td>Protein Waffles with Berries</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFB6C1,#E6E6FA);">🧇</div></td>
+<td class="calories">200</td>
+<td class="benefits">20g protein, antioxidants, less sugar</td>
+<td><span class="calories-savings savings-50-59">50%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Pop-Tarts (2)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF69B4,#FFB6C1);">🍰</div></td>
+<td class="calories">400</td>
+<td>Whole Grain Toast with Almond Butter</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F4A460);">🥜</div></td>
+<td class="calories">190</td>
+<td class="benefits">Healthy fats, protein, fiber</td>
+<td><span class="calories-savings savings-50-59">53%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Breakfast Sandwich (fast food)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#F4A460);">🥪</div></td>
+<td class="calories">500</td>
+<td>Homemade Egg Sandwich</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFD700,#F5DEB3);">🥪</div></td>
+<td class="calories">300</td>
+<td class="benefits">Less sodium, quality ingredients, portion control</td>
+<td><span class="calories-savings savings-40-49">40%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Granola (1/2 cup)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#F4A460);">🥣</div></td>
+<td class="calories">300</td>
+<td>Steel Cut Oats with Fruit</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#FF0000);">🥣</div></td>
+<td class="calories">180</td>
+<td class="benefits">More fiber, less sugar, sustained energy</td>
+<td><span class="calories-savings savings-40-49">40%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Cinnamon Roll</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F4A460);">🍩</div></td>
+<td class="calories">350</td>
+<td>Apple Slices with Cinnamon</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF0000,#FFB6C1);">🍎</div></td>
+<td class="calories">200</td>
+<td class="benefits">Fiber, natural sugars, vitamins</td>
+<td><span class="calories-savings savings-40-49">43%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Smoothie Bowl (large)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF69B4,#E6E6FA);">🥤</div></td>
+<td class="calories">450</td>
+<td>Green Smoothie (12oz)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#90EE90);">🥤</div></td>
+<td class="calories">200</td>
+<td class="benefits">More vegetables, less fruit sugar, fiber</td>
+<td><span class="calories-savings savings-50-59">56%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Orange Juice (8oz)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF8C00,#FFA500);">🥤</div></td>
+<td class="calories">120</td>
+<td>Whole Orange</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF8C00,#FFA500);">🍊</div></td>
+<td class="calories">80</td>
+<td class="benefits">Fiber, slower sugar absorption, more filling</td>
+<td><span class="calories-savings savings-30-39">33%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Bacon (3 strips)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#D2691E);">🥓</div></td>
+<td class="calories">140</td>
+<td>Turkey Bacon (3 strips)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#F4A460);">🥓</div></td>
+<td class="calories">90</td>
+<td class="benefits">Less saturated fat, less sodium</td>
+<td><span class="calories-savings savings-30-39">36%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Breakfast Pastry</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#F4A460);">🥐</div></td>
+<td class="calories">320</td>
+<td>Greek Yogurt Parfait</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFF8DC,#E6E6FA);">🥣</div></td>
+<td class="calories">220</td>
+<td class="benefits">Protein, probiotics, natural sweetness</td>
+<td><span class="calories-savings savings-30-39">31%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Hash Browns (1/2 cup)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#F4A460);">🥔</div></td>
+<td class="calories">150</td>
+<td>Roasted Sweet Potato (1/2 cup)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF8C00,#FFA500);">🍠</div></td>
+<td class="calories">100</td>
+<td class="benefits">Beta-carotene, fiber, vitamins</td>
+<td><span class="calories-savings savings-30-39">33%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Butter on Toast (2 tbsp)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFD700,#F5DEB3);">🧈</div></td>
+<td class="calories">200</td>
+<td>Avocado Spread (2 tbsp)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#ADFF2F);">🥑</div></td>
+<td class="calories">160</td>
+<td class="benefits">Healthy fats, fiber, potassium</td>
+<td><span class="calories-savings savings-20-29">20%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Sausage Links (2)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#D2691E);">🌭</div></td>
+<td class="calories">180</td>
+<td>Chicken Sausage (2)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5DEB3,#FFF8DC);">🌭</div></td>
+<td class="calories">140</td>
+<td class="benefits">Leaner protein, less saturated fat</td>
+<td><span class="calories-savings savings-20-29">22%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Instant Oatmeal Packet (flavored)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F5DEB3);">🥣</div></td>
+<td class="calories">160</td>
+<td>Plain Oatmeal with Fresh Fruit</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#FFB6C1);">🥣</div></td>
+<td class="calories">130</td>
+<td class="benefits">Less added sugar, natural flavors</td>
+<td><span class="calories-savings savings-10-19">19%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Breakfast Bar</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#F4A460);">🍫</div></td>
+<td class="calories">200</td>
+<td>Homemade Energy Balls (2)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#DEB887);">🍫</div></td>
+<td class="calories">160</td>
+<td class="benefits">Natural ingredients, healthy fats, no preservatives</td>
+<td><span class="calories-savings savings-20-29">20%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Coffee with Cream (2 tbsp)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFF8DC,#F5F5F5);">☕</div></td>
+<td class="calories">80</td>
+<td>Coffee with Unsweetened Coconut Milk</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5F5F5,#FFF8DC);">☕</div></td>
+<td class="calories">20</td>
+<td class="benefits">MCT oils, natural sweetness, dairy-free</td>
+<td><span class="calories-savings savings-70-79">75%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Banana Bread Slice</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F4A460);">🍞</div></td>
+<td class="calories">250</td>
+<td>Whole Banana with Almonds</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFFF00,#8B4513);">🍌</div></td>
+<td class="calories">200</td>
+<td class="benefits">Natural sugars, healthy fats, potassium</td>
+<td><span class="calories-savings savings-20-29">20%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Yogurt with Granola</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFF8DC,#D2691E);">🥣</div></td>
+<td class="calories">220</td>
+<td>Greek Yogurt with Chia Seeds</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFF8DC,#8B4513);">🥣</div></td>
+<td class="calories">180</td>
+<td class="benefits">More protein, omega-3s, less sugar</td>
+<td><span class="calories-savings savings-10-19">18%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Toast with Jam (2 slices)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#FF69B4);">🍞</div></td>
+<td class="calories">280</td>
+<td>Toast with Fresh Berries</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#8B008B);">🍞</div></td>
+<td class="calories">240</td>
+<td class="benefits">Natural sugars, vitamins, antioxidants</td>
+<td><span class="calories-savings savings-10-19">14%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>McDonald's Sausage McMuffin</td>
+<td></td>
+<td class="calories">400</td>
+<td>Whole Grain English Muffin + Egg White + Turkey Bacon</td>
+<td></td>
+<td class="calories">250</td>
+<td class="benefits">Lower fat, higher fiber</td>
+<td><span class="calories-savings savings-40">38%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Krispy Kreme Donut</td>
+<td></td>
+<td class="calories">270</td>
+<td>Protein Pancake (Kodiak) + Berries</td>
+<td></td>
+<td class="calories">190</td>
+<td class="benefits">Higher protein, more fiber</td>
+<td><span class="calories-savings savings-40">30%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Sugary Cereal (1 bowl)</td>
+<td></td>
+<td class="calories">220</td>
+<td>Oats + Banana Slices + Cinnamon</td>
+<td></td>
+<td class="calories">140</td>
+<td class="benefits">Slow carbs, no added sugar</td>
+<td><span class="calories-savings savings-40">36%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Starbucks Croissant</td>
+<td></td>
+<td class="calories">260</td>
+<td>High-Fiber Toast with Avocado</td>
+<td></td>
+<td class="calories">170</td>
+<td class="benefits">Healthy fats, fiber-rich</td>
+<td><span class="calories-savings savings-40">35%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>IHOP French Toast</td>
+<td></td>
+<td class="calories">580</td>
+<td>Greek Yogurt with Cinnamon &amp; Apple</td>
+<td></td>
+<td class="calories">310</td>
+<td class="benefits">Protein-rich, lower sugar</td>
+<td><span class="calories-savings savings-40">47%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Jimmy Dean Breakfast Bowl</td>
+<td></td>
+<td class="calories">430</td>
+<td>Scrambled Eggs + Veggies</td>
+<td></td>
+<td class="calories">250</td>
+<td class="benefits">Less sodium, nutrient-dense</td>
+<td><span class="calories-savings savings-40">42%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Pop-Tarts (2 pastries)</td>
+<td></td>
+<td class="calories">400</td>
+<td>Rice Cake + Peanut Butter + Banana</td>
+<td></td>
+<td class="calories">220</td>
+<td class="benefits">More protein, fewer empty carbs</td>
+<td><span class="calories-savings savings-40">45%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Bagel with Cream Cheese</td>
+<td></td>
+<td class="calories">450</td>
+<td>Whole Wheat Toast with Hummus</td>
+<td></td>
+<td class="calories">230</td>
+<td class="benefits">Lower calorie, fiber-rich</td>
+<td><span class="calories-savings savings-40">49%</span></td>
+</tr>
+<tr class="row-70-79">
+<td>Starbucks Frappuccino</td>
+<td></td>
+<td class="calories">420</td>
+<td>Cold Brew + Almond Milk</td>
+<td></td>
+<td class="calories">90</td>
+<td class="benefits">Low sugar, low fat</td>
+<td><span class="calories-savings savings-70">79%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Egg McMuffin</td>
+<td></td>
+<td class="calories">310</td>
+<td>Homemade Breakfast Wrap</td>
+<td></td>
+<td class="calories">180</td>
+<td class="benefits">Cleaner ingredients</td>
+<td><span class="calories-savings savings-40">42%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Chocolate Chip Muffin</td>
+<td></td>
+<td class="calories">440</td>
+<td>Protein Muffin (Homemade)</td>
+<td></td>
+<td class="calories">220</td>
+<td class="benefits">Less sugar, more protein</td>
+<td><span class="calories-savings savings-50">50%</span></td>
+</tr></tbody>
+</table>
+</div>
+</div>
+<!-- LUNCH SECTION -->
+<div class="meal-section" id="lunch">
+<div class="meal-title">
+<div class="meal-icon">🥗</div>
+<h2>Lunch Swaps</h2>
+</div>
+<div class="table-container">
+<table class="swap-table">
+<thead>
+<tr>
+<th>Instead Of</th>
+<th></th>
+<th>Calories</th>
+<th>Try Instead</th>
+<th></th>
+<th>Calories</th>
+<th>Benefits</th>
+<th>% Saved</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-80-89">
+<td>McDonald's Big Mac Meal</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#DAA520);">🍔</div></td>
+<td class="calories">1100</td>
+<td>Grilled Chicken Wrap</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#90EE90);">🌯</div></td>
+<td class="calories">350</td>
+<td class="benefits">High protein, vegetables, no fries</td>
+<td><span class="calories-savings savings-60-69">68%</span></td>
+</tr>
+<tr class="row-70-79">
+<td>Chipotle Burrito (large)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#F4A460);">🌯</div></td>
+<td class="calories">1000</td>
+<td>Burrito Bowl (no rice, extra veggies)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#90EE90);">🥗</div></td>
+<td class="calories">400</td>
+<td class="benefits">More vegetables, protein, portion control</td>
+<td><span class="calories-savings savings-60-69">60%</span></td>
+</tr>
+<tr class="row-70-79">
+<td>Subway 12" Italian BMT</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F4A460);">🥪</div></td>
+<td class="calories">900</td>
+<td>Lettuce Wrap Turkey Roll-ups</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#90EE90);">🥬</div></td>
+<td class="calories">250</td>
+<td class="benefits">High protein, no refined carbs, fresh veggies</td>
+<td><span class="calories-savings savings-70-79">72%</span></td>
+</tr>
+<tr class="row-70-79">
+<td>KFC Famous Bowl</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#F4A460);">🍗</div></td>
+<td class="calories">720</td>
+<td>Grilled Chicken Salad</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#ADFF2F);">🥗</div></td>
+<td class="calories">300</td>
+<td class="benefits">No fried coating, fresh vegetables</td>
+<td><span class="calories-savings savings-50-59">58%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>Panera Bread Bowl with Soup</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F4A460);">🍜</div></td>
+<td class="calories">650</td>
+<td>Cup of Soup with Side Salad</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#F4A460);">🥗</div></td>
+<td class="calories">300</td>
+<td class="benefits">Less bread, more vegetables, portion control</td>
+<td><span class="calories-savings savings-50-59">54%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>Caesar Salad with Dressing</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#90EE90);">🥗</div></td>
+<td class="calories">600</td>
+<td>Mixed Greens with Balsamic</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#ADFF2F);">🥗</div></td>
+<td class="calories">250</td>
+<td class="benefits">Less calories from dressing, more nutrients</td>
+<td><span class="calories-savings savings-50-59">58%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>Taco Bell Crunchwrap Supreme</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#D2691E);">🌯</div></td>
+<td class="calories">540</td>
+<td>Chicken Taco Salad (no shell)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#90EE90);">🥗</div></td>
+<td class="calories">250</td>
+<td class="benefits">More vegetables, lean protein</td>
+<td><span class="calories-savings savings-50-59">54%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Burger with Fries</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#D2691E);">🍔</div></td>
+<td class="calories">900</td>
+<td>Turkey Burger with Sweet Potato</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#FF7F50);">🍠</div></td>
+<td class="calories">450</td>
+<td class="benefits">Lean protein, complex carbs, vitamins</td>
+<td><span class="calories-savings savings-50-59">50%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Club Sandwich with Chips</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F4A460);">🥪</div></td>
+<td class="calories">750</td>
+<td>Turkey &amp; Avocado Wrap</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#F5DEB3);">🌯</div></td>
+<td class="calories">400</td>
+<td class="benefits">Healthy fats, less processed meat</td>
+<td><span class="calories-savings savings-40-49">47%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Fried Chicken Salad</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#228B22);">🥗</div></td>
+<td class="calories">650</td>
+<td>Grilled Chicken Salad</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5DEB3,#90EE90);">🥗</div></td>
+<td class="calories">350</td>
+<td class="benefits">No breading, lean protein</td>
+<td><span class="calories-savings savings-40-49">46%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Qdoba Loaded Nachos</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#FF6347);">🧀</div></td>
+<td class="calories">800</td>
+<td>Chicken &amp; Bean Bowl</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#90EE90);">🥗</div></td>
+<td class="calories">400</td>
+<td class="benefits">More protein, fiber, less cheese</td>
+<td><span class="calories-savings savings-50-59">50%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Pasta Salad (1 cup)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F0E68C,#FFFF00);">🍝</div></td>
+<td class="calories">350</td>
+<td>Quinoa Salad with Vegetables</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F5DEB3);">🥗</div></td>
+<td class="calories">200</td>
+<td class="benefits">Complete protein, fiber, nutrients</td>
+<td><span class="calories-savings savings-40-49">43%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Pizza (2 slices)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF6347,#FFD700);">🍕</div></td>
+<td class="calories">600</td>
+<td>Cauliflower Crust Pizza</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5F5F5,#FFD700);">🍕</div></td>
+<td class="calories">350</td>
+<td class="benefits">More vegetables, less refined carbs</td>
+<td><span class="calories-savings savings-40-49">42%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Tuna Melt</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#FFD700);">🥪</div></td>
+<td class="calories">550</td>
+<td>Tuna Salad on Greens</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#4682B4);">🥗</div></td>
+<td class="calories">320</td>
+<td class="benefits">More vegetables, omega-3s</td>
+<td><span class="calories-savings savings-40-49">42%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Chicken Quesadilla</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#FFD700);">🌯</div></td>
+<td class="calories">520</td>
+<td>Chicken Lettuce Cups</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#ADFF2F);">🥬</div></td>
+<td class="calories">300</td>
+<td class="benefits">No tortilla, more vegetables, less cheese</td>
+<td><span class="calories-savings savings-40-49">42%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Fish &amp; Chips</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#4682B4);">🍟</div></td>
+<td class="calories">800</td>
+<td>Baked Fish with Rice</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#4682B4,#F5F5F5);">🐟</div></td>
+<td class="calories">450</td>
+<td class="benefits">No frying, omega-3s</td>
+<td><span class="calories-savings savings-40-49">44%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Panini (large)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#D2691E);">🥪</div></td>
+<td class="calories">650</td>
+<td>Open-Face Sandwich</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#228B22);">🥪</div></td>
+<td class="calories">400</td>
+<td class="benefits">Half the bread, more toppings</td>
+<td><span class="calories-savings savings-30-39">38%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Chicken Wrap (large)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F4A460,#228B22);">🌯</div></td>
+<td class="calories">580</td>
+<td>Chicken Salad (no dressing)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#90EE90);">🥗</div></td>
+<td class="calories">350</td>
+<td class="benefits">More vegetables, lean protein</td>
+<td><span class="calories-savings savings-40-49">40%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Ramen Bowl (restaurant)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F0E68C,#D2691E);">🍜</div></td>
+<td class="calories">750</td>
+<td>Vegetable Soup with Protein</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#F4A460);">🍜</div></td>
+<td class="calories">350</td>
+<td class="benefits">More vegetables, less sodium</td>
+<td><span class="calories-savings savings-50-59">53%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>BLT Sandwich</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#228B22);">🥪</div></td>
+<td class="calories">450</td>
+<td>Turkey BLT (no mayo)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#228B22);">🥪</div></td>
+<td class="calories">320</td>
+<td class="benefits">Leaner protein, less mayo</td>
+<td><span class="calories-savings savings-20-29">29%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Chicken Tender Wrap</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#F4A460);">🌯</div></td>
+<td class="calories">600</td>
+<td>Grilled Chicken Strip Salad</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5DEB3,#90EE90);">🥗</div></td>
+<td class="calories">400</td>
+<td class="benefits">No breading, more vegetables</td>
+<td><span class="calories-savings savings-30-39">33%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Loaded Baked Potato</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#FFD700);">🥔</div></td>
+<td class="calories">500</td>
+<td>Plain Baked Sweet Potato</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF8C00,#FFA500);">🍠</div></td>
+<td class="calories">150</td>
+<td class="benefits">Beta-carotene, fiber, no toppings</td>
+<td><span class="calories-savings savings-70-79">70%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Greek Gyro</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F4A460);">🌯</div></td>
+<td class="calories">450</td>
+<td>Greek Salad with Chicken</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#F5F5F5);">🥗</div></td>
+<td class="calories">350</td>
+<td class="benefits">More vegetables, less pita</td>
+<td><span class="calories-savings savings-20-29">22%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Chicken Salad Sandwich</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F5DEB3);">🥪</div></td>
+<td class="calories">480</td>
+<td>Chicken Salad on Greens</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#F5DEB3);">🥗</div></td>
+<td class="calories">300</td>
+<td class="benefits">No bread, more fiber</td>
+<td><span class="calories-savings savings-30-39">38%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Turkey Club</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#DEB887);">🥪</div></td>
+<td class="calories">550</td>
+<td>Turkey &amp; Veggie Wrap</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#228B22);">🌯</div></td>
+<td class="calories">400</td>
+<td class="benefits">More vegetables, portion control</td>
+<td><span class="calories-savings savings-20-29">27%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Cobb Salad</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#8B4513);">🥗</div></td>
+<td class="calories">650</td>
+<td>Garden Salad with Protein</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#90EE90);">🥗</div></td>
+<td class="calories">350</td>
+<td class="benefits">Less cheese/bacon, more vegetables</td>
+<td><span class="calories-savings savings-40-49">46%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Grilled Cheese &amp; Tomato Soup</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFD700,#FF6347);">🧀</div></td>
+<td class="calories">500</td>
+<td>Veggie Soup with Crackers</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#DEB887);">🍜</div></td>
+<td class="calories">250</td>
+<td class="benefits">More vegetables, less cheese</td>
+<td><span class="calories-savings savings-50-59">50%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Deli Combo (sandwich + chips)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#DAA520);">🥪</div></td>
+<td class="calories">550</td>
+<td>Half Sandwich + Soup</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#228B22);">🥪</div></td>
+<td class="calories">350</td>
+<td class="benefits">Portion control, more nutrients</td>
+<td><span class="calories-savings savings-30-39">36%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Chicken Caesar Salad</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#F5DEB3);">🥗</div></td>
+<td class="calories">500</td>
+<td>Chicken Salad (vinaigrette)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#90EE90);">🥗</div></td>
+<td class="calories">350</td>
+<td class="benefits">Less creamy dressing, same protein</td>
+<td><span class="calories-savings savings-30-39">30%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Pita Pocket with Hummus</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F4A460);">🥙</div></td>
+<td class="calories">350</td>
+<td>Veggie Sticks with Hummus</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#F4A460);">🥒</div></td>
+<td class="calories">200</td>
+<td class="benefits">More vegetables, less bread</td>
+<td><span class="calories-savings savings-40-49">43%</span></td>
+</tr>
+<tr class="row-80-89">
+<td>Five Guys Cheeseburger &amp; Fries</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#DAA520);">🍔</div></td>
+<td class="calories">1500</td>
+<td>Turkey Lettuce Wrap Bowl</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#228B22);">🥗</div></td>
+<td class="calories">300</td>
+<td class="benefits">Lean protein, no bun, fresh vegetables</td>
+<td><span class="calories-savings savings-80-89">80%</span></td>
+</tr>
+<tr class="row-70-79">
+<td>Olive Garden Breadsticks (3) + Salad</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#228B22);">🥖</div></td>
+<td class="calories">520</td>
+<td>Garden Salad with Protein</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#F5DEB3);">🥗</div></td>
+<td class="calories">250</td>
+<td class="benefits">More protein, less refined carbs</td>
+<td><span class="calories-savings savings-50-59">52%</span></td>
+</tr>
+<tr class="row-70-79">
+<td>Panda Express Orange Chicken</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF8C00,#D2691E);">🍗</div></td>
+<td class="calories">490</td>
+<td>Grilled Teriyaki Chicken</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#228B22);">🍗</div></td>
+<td class="calories">200</td>
+<td class="benefits">No breading, less sugar, lean protein</td>
+<td><span class="calories-savings savings-50-59">59%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>Arby's Roast Beef &amp; Cheddar</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#FFD700);">🥪</div></td>
+<td class="calories">450</td>
+<td>Sliced Roast Beef Salad</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#228B22);">🥗</div></td>
+<td class="calories">220</td>
+<td class="benefits">Same protein, more vegetables, no bun</td>
+<td><span class="calories-savings savings-50-59">51%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>Wendy's Baconator</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#D2691E);">🍔</div></td>
+<td class="calories">950</td>
+<td>Grilled Chicken Sandwich</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5DEB3,#DEB887);">🍗</div></td>
+<td class="calories">350</td>
+<td class="benefits">Lean protein, less saturated fat</td>
+<td><span class="calories-savings savings-60-69">63%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Jimmy John's Italian Sub</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#FF6347);">🥪</div></td>
+<td class="calories">580</td>
+<td>Unwich (lettuce wrap version)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#FF6347);">🥬</div></td>
+<td class="calories">280</td>
+<td class="benefits">Same fillings, no bread, more vegetables</td>
+<td><span class="calories-savings savings-50-59">52%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Chick-fil-A Deluxe Sandwich</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#DEB887);">🍗</div></td>
+<td class="calories">500</td>
+<td>Grilled Chicken Salad</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5DEB3,#228B22);">🥗</div></td>
+<td class="calories">320</td>
+<td class="benefits">No breading, more vegetables</td>
+<td><span class="calories-savings savings-30-39">36%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Domino's Medium Pizza (2 slices)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF6347,#FFD700);">🍕</div></td>
+<td class="calories">560</td>
+<td>Portobello Mushroom Pizza</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#FF6347);">🍕</div></td>
+<td class="calories">200</td>
+<td class="benefits">Vegetables instead of crust, same toppings</td>
+<td><span class="calories-savings savings-60-69">64%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Applebee's Quesadilla Burger</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#DAA520);">🍔</div></td>
+<td class="calories">1420</td>
+<td>Grilled Chicken with Salsa</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5DEB3,#FF6347);">🍗</div></td>
+<td class="calories">380</td>
+<td class="benefits">Lean protein, fresh salsa, no fried elements</td>
+<td><span class="calories-savings savings-70-79">73%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Five Guys Cheeseburger</td>
+<td></td>
+<td class="calories">840</td>
+<td>Grilled Chicken Sandwich + Veggies</td>
+<td></td>
+<td class="calories">430</td>
+<td class="benefits">Leaner protein, fewer fats</td>
+<td><span class="calories-savings savings-40">49%</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- DINNER SECTION -->
+<div class="meal-section" id="dinner">
+<div class="meal-title">
+<div class="meal-icon">🍽️</div>
+<h2>Dinner Swaps</h2>
+</div>
+<div class="table-container">
+<table class="swap-table">
+<thead>
+<tr>
+<th>Instead Of</th>
+<th></th>
+<th>Calories</th>
+<th>Try Instead</th>
+<th></th>
+<th>Calories</th>
+<th>Benefits</th>
+<th>% Saved</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-80-89">
+<td>Cheesecake Factory Pasta Carbonara</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F0E68C,#FFD700);">🍝</div></td>
+<td class="calories">2100</td>
+<td>Shirataki Noodles with Light Alfredo</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5F5F5,#FFF8DC);">🍝</div></td>
+<td class="calories">300</td>
+<td class="benefits">90% fewer calories, high fiber, blood sugar friendly</td>
+<td><span class="calories-savings savings-80-89">86%</span></td>
+</tr>
+<tr class="row-80-89">
+<td>Olive Garden Tour of Italy</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF6347,#FFD700);">🍝</div></td>
+<td class="calories">1520</td>
+<td>Grilled Chicken with Vegetables</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5DEB3,#90EE90);">🍗</div></td>
+<td class="calories">350</td>
+<td class="benefits">High protein, vegetables, no heavy sauces</td>
+<td><span class="calories-savings savings-70-79">77%</span></td>
+</tr>
+<tr class="row-70-79">
+<td>Outback Blooming Onion + Steak</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#8B4513);">🥩</div></td>
+<td class="calories">1350</td>
+<td>6oz Sirloin with Side Salad</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#90EE90);">🥩</div></td>
+<td class="calories">400</td>
+<td class="benefits">Lean protein, vegetables, no fried appetizer</td>
+<td><span class="calories-savings savings-70-79">70%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>Spaghetti with Meat Sauce (2 cups)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF6347,#F0E68C);">🍝</div></td>
+<td class="calories">800</td>
+<td>Zucchini Noodles with Meat Sauce</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#90EE90);">🥒</div></td>
+<td class="calories">250</td>
+<td class="benefits">90% fewer carbs, more vegetables</td>
+<td><span class="calories-savings savings-60-69">69%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>Buffalo Wild Wings (12 wings)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#FF4500);">🍗</div></td>
+<td class="calories">1200</td>
+<td>Baked Chicken Breast (6oz)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5DEB3,#FFF8DC);">🍗</div></td>
+<td class="calories">300</td>
+<td class="benefits">No frying, lean protein, less sauce</td>
+<td><span class="calories-savings savings-70-79">75%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>General Tso's Chicken with Rice</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#F0E68C);">🍗</div></td>
+<td class="calories">1100</td>
+<td>Stir-Fried Chicken with Vegetables</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5DEB3,#90EE90);">🍗</div></td>
+<td class="calories">400</td>
+<td class="benefits">No breading, more vegetables, less sugar</td>
+<td><span class="calories-savings savings-60-69">64%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Fried Chicken with Mashed Potatoes</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#F4A460);">🍗</div></td>
+<td class="calories">750</td>
+<td>Grilled Chicken with Cauliflower Mash</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5DEB3,#FFF8DC);">🍗</div></td>
+<td class="calories">350</td>
+<td class="benefits">No breading, more vegetables, lean protein</td>
+<td><span class="calories-savings savings-50-59">53%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Lasagna (1 large piece)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF6347,#FFD700);">🍝</div></td>
+<td class="calories">600</td>
+<td>Eggplant Lasagna</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#4B0082,#9370DB);">🍆</div></td>
+<td class="calories">300</td>
+<td class="benefits">Half the carbs, more vegetables, same satisfaction</td>
+<td><span class="calories-savings savings-50-59">50%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>BBQ Ribs (half rack) with Fries</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#DAA520);">🍖</div></td>
+<td class="calories">1200</td>
+<td>Grilled Pork Tenderloin with Veggies</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#CD853F,#90EE90);">🍖</div></td>
+<td class="calories">450</td>
+<td class="benefits">Leaner cut, no sauce, vegetables</td>
+<td><span class="calories-savings savings-60-69">63%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Chicken Parmesan with Pasta</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF6347,#F0E68C);">🍗</div></td>
+<td class="calories">900</td>
+<td>Grilled Chicken with Marinara</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5DEB3,#FF6347);">🍗</div></td>
+<td class="calories">400</td>
+<td class="benefits">No breading, less cheese, same flavor</td>
+<td><span class="calories-savings savings-50-59">56%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Fettuccine Alfredo (large)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F0E68C,#FFF8DC);">🍝</div></td>
+<td class="calories">1000</td>
+<td>Zucchini Noodles with Light Alfredo</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#FFF8DC);">🥒</div></td>
+<td class="calories">250</td>
+<td class="benefits">Vegetables, less cream, fiber</td>
+<td><span class="calories-savings savings-70-79">75%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Fish &amp; Chips</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#4682B4);">🍟</div></td>
+<td class="calories">700</td>
+<td>Baked Fish with Roasted Vegetables</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#4682B4,#87CEEB);">🐟</div></td>
+<td class="calories">400</td>
+<td class="benefits">Omega-3s, no breading, more nutrients</td>
+<td><span class="calories-savings savings-40-49">43%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Beef Stroganoff with Noodles</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#F0E68C);">🍝</div></td>
+<td class="calories">750</td>
+<td>Lean Beef Stir-fry</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#90EE90);">🥩</div></td>
+<td class="calories">450</td>
+<td class="benefits">Less cream, more vegetables</td>
+<td><span class="calories-savings savings-40-49">40%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Stuffed Bell Peppers (cheese &amp; rice)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#FFD700);">🫑</div></td>
+<td class="calories">450</td>
+<td>Stuffed Peppers (ground turkey)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#D2691E);">🫑</div></td>
+<td class="calories">300</td>
+<td class="benefits">Lean protein, less cheese, same comfort</td>
+<td><span class="calories-savings savings-30-39">33%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Meatloaf with Mashed Potatoes</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#F5DEB3);">🍖</div></td>
+<td class="calories">650</td>
+<td>Turkey Meatballs with Quinoa</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#DEB887);">🍖</div></td>
+<td class="calories">400</td>
+<td class="benefits">Leaner protein, complete grain</td>
+<td><span class="calories-savings savings-30-39">38%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Pork Chops with Rice Pilaf</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#CD853F,#F0E68C);">🥩</div></td>
+<td class="calories">600</td>
+<td>Lean Pork with Cauliflower Rice</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#CD853F,#F5F5F5);">🥩</div></td>
+<td class="calories">350</td>
+<td class="benefits">Vegetables instead of rice, lean cut</td>
+<td><span class="calories-savings savings-40-49">42%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Beef Stir-fry with White Rice</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#F5F5F5);">🍚</div></td>
+<td class="calories">650</td>
+<td>Beef Stir-fry with Cauliflower Rice</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#F5F5F5);">🥦</div></td>
+<td class="calories">400</td>
+<td class="benefits">Same protein, 75% fewer carbs</td>
+<td><span class="calories-savings savings-30-39">38%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Shepherd's Pie</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#F5DEB3);">🥧</div></td>
+<td class="calories">550</td>
+<td>Ground Turkey Skillet</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#90EE90);">🍳</div></td>
+<td class="calories">350</td>
+<td class="benefits">Leaner protein, more vegetables</td>
+<td><span class="calories-savings savings-30-39">36%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Chicken Fried Steak</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#8B4513);">🍖</div></td>
+<td class="calories">800</td>
+<td>Grilled Sirloin</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#CD853F);">🥩</div></td>
+<td class="calories">500</td>
+<td class="benefits">No breading, no gravy, lean protein</td>
+<td><span class="calories-savings savings-30-39">38%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Chicken Enchiladas (2)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#228B22);">🌯</div></td>
+<td class="calories">700</td>
+<td>Chicken Lettuce Wraps</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#D2691E);">🥬</div></td>
+<td class="calories">300</td>
+<td class="benefits">No tortillas, less cheese, more vegetables</td>
+<td><span class="calories-savings savings-50-59">57%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Taco Tuesday (3 tacos)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#D2691E);">🌮</div></td>
+<td class="calories">650</td>
+<td>Taco Salad Bowl</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#D2691E);">🥗</div></td>
+<td class="calories">400</td>
+<td class="benefits">More vegetables, same flavors</td>
+<td><span class="calories-savings savings-30-39">38%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Pot Roast with Potatoes</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#DAA520);">🍖</div></td>
+<td class="calories">600</td>
+<td>Lean Roast with Root Vegetables</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#FF8C00);">🍖</div></td>
+<td class="calories">400</td>
+<td class="benefits">Leaner cut, colorful vegetables</td>
+<td><span class="calories-savings savings-30-39">33%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Salmon with Butter Sauce</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF69B4,#FFD700);">🐟</div></td>
+<td class="calories">450</td>
+<td>Grilled Salmon with Lemon</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF69B4,#FFFF00);">🐟</div></td>
+<td class="calories">350</td>
+<td class="benefits">Omega-3s, less butter, natural flavor</td>
+<td><span class="calories-savings savings-20-29">22%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Steak Fajitas (flour tortillas)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#DAA520);">🌯</div></td>
+<td class="calories">750</td>
+<td>Steak Fajitas (lettuce cups)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#228B22);">🥬</div></td>
+<td class="calories">450</td>
+<td class="benefits">No tortillas, more vegetables</td>
+<td><span class="calories-savings savings-40-49">40%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Chicken Teriyaki with Rice</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#F5F5F5);">🍗</div></td>
+<td class="calories">550</td>
+<td>Chicken Teriyaki with Broccoli</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#228B22);">🍗</div></td>
+<td class="calories">400</td>
+<td class="benefits">More vegetables, same Asian flavors</td>
+<td><span class="calories-savings savings-20-29">27%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Baked Ziti</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF6347,#FFD700);">🍝</div></td>
+<td class="calories">500</td>
+<td>Baked Spaghetti Squash</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFFF00,#FF6347);">🍝</div></td>
+<td class="calories">200</td>
+<td class="benefits">Vegetable base, same Italian flavors</td>
+<td><span class="calories-savings savings-60-69">60%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Pork Tenderloin with Gravy</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#CD853F,#8B4513);">🍖</div></td>
+<td class="calories">500</td>
+<td>Pork Tenderloin with Herbs</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#CD853F,#228B22);">🍖</div></td>
+<td class="calories">380</td>
+<td class="benefits">No gravy, herbs for flavor</td>
+<td><span class="calories-savings savings-20-29">24%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Grilled Chicken Breast with Quinoa</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5DEB3,#DEB887);">🍗</div></td>
+<td class="calories">400</td>
+<td>Chicken Breast with Green Vegetables</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5DEB3,#228B22);">🍗</div></td>
+<td class="calories">320</td>
+<td class="benefits">More vegetables, same protein</td>
+<td><span class="calories-savings savings-20-29">20%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Turkey Meatballs with Pasta</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#F0E68C);">🍝</div></td>
+<td class="calories">450</td>
+<td>Turkey Meatballs with Zucchini Noodles</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#228B22);">🥒</div></td>
+<td class="calories">250</td>
+<td class="benefits">Vegetable noodles, same protein</td>
+<td><span class="calories-savings savings-40-49">44%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Baked Cod with Rice</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5F5F5,#F5F5F5);">🐟</div></td>
+<td class="calories">350</td>
+<td>Baked Cod with Asparagus</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5F5F5,#228B22);">🐟</div></td>
+<td class="calories">280</td>
+<td class="benefits">More vegetables, omega-3s</td>
+<td><span class="calories-savings savings-20-29">20%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Lasagna (store-bought)</td>
+<td></td>
+<td class="calories">750</td>
+<td>Zucchini Lasagna</td>
+<td></td>
+<td class="calories">390</td>
+<td class="benefits">Low carb, high nutrients</td>
+<td><span class="calories-savings savings-40">48%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Pizza Hut Pepperoni Slice (2)</td>
+<td></td>
+<td class="calories">620</td>
+<td>Homemade Flatbread Pizza</td>
+<td></td>
+<td class="calories">360</td>
+<td class="benefits">Control ingredients, lower fat</td>
+<td><span class="calories-savings savings-40">42%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>KFC 3-piece Chicken Combo</td>
+<td></td>
+<td class="calories">1100</td>
+<td>Grilled Chicken + Baked Sweet Potato</td>
+<td></td>
+<td class="calories">520</td>
+<td class="benefits">Less oil, better carbs</td>
+<td><span class="calories-savings savings-50">53%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Frozen Chicken Alfredo</td>
+<td></td>
+<td class="calories">980</td>
+<td>Chickpea Pasta + Homemade Sauce</td>
+<td></td>
+<td class="calories">470</td>
+<td class="benefits">High fiber, protein-rich</td>
+<td><span class="calories-savings savings-50">52%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Chili's Baby Back Ribs</td>
+<td></td>
+<td class="calories">870</td>
+<td>Grilled Turkey Burger + Veggies</td>
+<td></td>
+<td class="calories">480</td>
+<td class="benefits">Leaner protein, less sugar</td>
+<td><span class="calories-savings savings-40">45%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Stouffer’s Meatloaf Dinner</td>
+<td></td>
+<td class="calories">640</td>
+<td>Baked Turkey Meatballs + Quinoa</td>
+<td></td>
+<td class="calories">350</td>
+<td class="benefits">Less fat, more fiber</td>
+<td><span class="calories-savings savings-40">45%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Fish &amp; Chips</td>
+<td></td>
+<td class="calories">900</td>
+<td>Grilled Salmon + Roasted Veggies</td>
+<td></td>
+<td class="calories">500</td>
+<td class="benefits">Healthy fats, baked not fried</td>
+<td><span class="calories-savings savings-40">44%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>Cheesecake Factory Spaghetti</td>
+<td></td>
+<td class="calories">1200</td>
+<td>Zoodles with Marinara + Ground Turkey</td>
+<td></td>
+<td class="calories">420</td>
+<td class="benefits">Low carb, lean protein</td>
+<td><span class="calories-savings savings-60">65%</span></td>
+</tr>
+<tr class="row-70-79">
+<td>Applebee’s Three-Cheese Chicken Penne</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFD700,#F4A460);">🍝</div></td>
+<td class="calories">1390</td>
+<td>Zucchini Noodles with Grilled Chicken</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#ADFF2F,#228B22);">🥒</div></td>
+<td class="calories">320</td>
+<td class="benefits">Low-carb, high protein, veggie-packed</td>
+<td><span class="calories-savings savings-70-79">77%</span></td>
+</tr>
+<tr class="row-90-100">
+<td>Reese’s Peanut Butter Cups (2 pieces)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#A52A2A,#FFD700);">🍫</div></td>
+<td class="calories">210</td>
+<td>Celery Sticks with Peanut Butter (1 tbsp)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#ADFF2F,#8B4513);">🥒</div></td>
+<td class="calories">80</td>
+<td class="benefits">Fiber, protein, fewer processed sugars</td>
+<td><span class="calories-savings savings-60-69">62%</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- SNACKS SECTION -->
+<div class="meal-section" id="snacks">
+<div class="meal-title">
+<div class="meal-icon">🍎</div>
+<h2>Snack Swaps</h2>
+</div>
+<div class="table-container">
+<table class="swap-table">
+<thead>
+<tr>
+<th>Instead Of</th>
+<th></th>
+<th>Calories</th>
+<th>Try Instead</th>
+<th></th>
+<th>Calories</th>
+<th>Benefits</th>
+<th>% Saved</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-90-100">
+<td>Movie Theater Popcorn (large)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFD700,#FFF8DC);">🍿</div></td>
+<td class="calories">1200</td>
+<td>Air-popped Popcorn (3 cups)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5F5F5,#FFF8DC);">🍿</div></td>
+<td class="calories">100</td>
+<td class="benefits">No oil, more volume, fiber</td>
+<td><span class="calories-savings savings-90-100">92%</span></td>
+</tr>
+<tr class="row-90-100">
+<td>Cinnabon Classic Roll</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F4A460);">🍩</div></td>
+<td class="calories">880</td>
+<td>Homemade Cinnamon Apple Slices</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF0000,#DEB887);">🍎</div></td>
+<td class="calories">100</td>
+<td class="benefits">Natural sugars, fiber, vitamins</td>
+<td><span class="calories-savings savings-90-100">89%</span></td>
+</tr>
+<tr class="row-80-89">
+<td>Starbucks Frappuccino (Venti)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#D2691E);">🥤</div></td>
+<td class="calories">500</td>
+<td>Iced Coffee with Almond Milk</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#2F4F4F,#F5DEB3);">☕</div></td>
+<td class="calories">30</td>
+<td class="benefits">Less sugar, caffeine benefits</td>
+<td><span class="calories-savings savings-90-100">94%</span></td>
+</tr>
+<tr class="row-80-89">
+<td>Auntie Anne's Pretzel with Cheese</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#FFD700);">🥨</div></td>
+<td class="calories">450</td>
+<td>Raw Almonds (1 oz)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#DEB887);">🥜</div></td>
+<td class="calories">160</td>
+<td class="benefits">Healthy fats, protein, vitamin E</td>
+<td><span class="calories-savings savings-60-69">64%</span></td>
+</tr>
+<tr class="row-70-79">
+<td>Ben &amp; Jerry's Ice Cream (1 cup)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFB6C1,#FFF0F5);">🍦</div></td>
+<td class="calories">540</td>
+<td>Frozen Banana "Nice Cream"</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFFF00,#FFF8DC);">🍌</div></td>
+<td class="calories">150</td>
+<td class="benefits">Natural sugars, potassium, fiber</td>
+<td><span class="calories-savings savings-70-79">72%</span></td>
+</tr>
+<tr class="row-70-79">
+<td>Dunkin' Chocolate Frosted Donut</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#DEB887);">🍩</div></td>
+<td class="calories">280</td>
+<td>Greek Yogurt with Dark Chocolate Chips</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFF8DC,#8B4513);">🍫</div></td>
+<td class="calories">120</td>
+<td class="benefits">Protein, probiotics, antioxidants</td>
+<td><span class="calories-savings savings-50-59">57%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>Lay's Potato Chips (1 bag)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#F4A460);">🥔</div></td>
+<td class="calories">280</td>
+<td>Cucumber Slices with Hummus</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#DEB887);">🥒</div></td>
+<td class="calories">100</td>
+<td class="benefits">Hydration, fiber, plant protein</td>
+<td><span class="calories-savings savings-60-69">64%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>Starbucks Muffin</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#DEB887);">🧁</div></td>
+<td class="calories">420</td>
+<td>Hard-boiled Egg with Fruit</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFD700,#FF0000);">🥚</div></td>
+<td class="calories">150</td>
+<td class="benefits">Protein, natural sugars, vitamins</td>
+<td><span class="calories-savings savings-60-69">64%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>Snickers Bar</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#DAA520);">🍫</div></td>
+<td class="calories">250</td>
+<td>Apple with Almond Butter (1 tbsp)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF0000,#D2691E);">🍎</div></td>
+<td class="calories">180</td>
+<td class="benefits">Fiber, healthy fats, natural sweetness</td>
+<td><span class="calories-savings savings-20-29">28%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Oreo Cookies (6)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#2F4F4F,#F5F5F5);">🍪</div></td>
+<td class="calories">320</td>
+<td>Dark Chocolate Squares (2)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#2F4F4F,#696969);">🍫</div></td>
+<td class="calories">140</td>
+<td class="benefits">Antioxidants, less sugar, heart healthy</td>
+<td><span class="calories-savings savings-50-59">56%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Cheetos (1 bag)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF8C00,#FFA500);">🧀</div></td>
+<td class="calories">310</td>
+<td>Roasted Chickpeas (1/4 cup)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F4A460);">🫘</div></td>
+<td class="calories">140</td>
+<td class="benefits">Protein, fiber, minerals</td>
+<td><span class="calories-savings savings-50-59">55%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Trail Mix (1/2 cup)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#DEB887);">🥜</div></td>
+<td class="calories">300</td>
+<td>Mixed Berries (1 cup)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B008B,#DA70D6);">🫐</div></td>
+<td class="calories">80</td>
+<td class="benefits">Antioxidants, fiber, natural sugars</td>
+<td><span class="calories-savings savings-70-79">73%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Hostess Twinkie (2)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFD700,#FFF8DC);">🍰</div></td>
+<td class="calories">300</td>
+<td>Rice Cakes with PB (2)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5F5F5,#D2691E);">🍘</div></td>
+<td class="calories">140</td>
+<td class="benefits">Whole grains, protein, healthy fats</td>
+<td><span class="calories-savings savings-50-59">53%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Granola Bar</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#F4A460);">🍫</div></td>
+<td class="calories">200</td>
+<td>String Cheese with Grapes</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFF8DC,#9370DB);">🧀</div></td>
+<td class="calories">120</td>
+<td class="benefits">Protein, calcium, natural sugars</td>
+<td><span class="calories-savings savings-40-49">40%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Pop-Tarts (2)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF69B4,#FFB6C1);">🍰</div></td>
+<td class="calories">380</td>
+<td>Whole Grain Toast with Jam</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#8B008B);">🍞</div></td>
+<td class="calories">200</td>
+<td class="benefits">Fiber, complex carbs, less sugar</td>
+<td><span class="calories-savings savings-40-49">47%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Pringles (1 can)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DAA520,#F4A460);">🥔</div></td>
+<td class="calories">490</td>
+<td>Kale Chips (1 cup)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#90EE90);">🥬</div></td>
+<td class="calories">50</td>
+<td class="benefits">Vitamins, minerals, antioxidants</td>
+<td><span class="calories-savings savings-90-100">90%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Chips Ahoy Cookies (4)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#8B4513);">🍪</div></td>
+<td class="calories">210</td>
+<td>Banana with Cinnamon</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFFF00,#DEB887);">🍌</div></td>
+<td class="calories">120</td>
+<td class="benefits">Potassium, natural sugars, antioxidants</td>
+<td><span class="calories-savings savings-40-49">43%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Cheese and Crackers</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFD700,#F5DEB3);">🧀</div></td>
+<td class="calories">220</td>
+<td>Greek Yogurt with Nuts</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFF8DC,#8B4513);">🥜</div></td>
+<td class="calories">150</td>
+<td class="benefits">More protein, probiotics, healthy fats</td>
+<td><span class="calories-savings savings-30-39">32%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Milky Way Bar</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#D2691E);">🍫</div></td>
+<td class="calories">240</td>
+<td>Dates Stuffed with Almonds (3)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#DEB887);">🏺</div></td>
+<td class="calories">160</td>
+<td class="benefits">Natural sweetness, fiber, healthy fats</td>
+<td><span class="calories-savings savings-30-39">33%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Doritos (1 bag)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF8C00,#FFD700);">🌶️</div></td>
+<td class="calories">250</td>
+<td>Bell Pepper Slices with Guacamole</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF0000,#228B22);">🌶️</div></td>
+<td class="calories">120</td>
+<td class="benefits">Vitamins, healthy fats, fiber</td>
+<td><span class="calories-savings savings-50-59">52%</span></td>
+</tr>
+<tr class="row-30-39">
+<td>Kit Kat Bar (4 pieces)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#D2691E);">🍫</div></td>
+<td class="calories">210</td>
+<td>Apple Slices with Dark Chocolate</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF0000,#2F4F4F);">🍎</div></td>
+<td class="calories">140</td>
+<td class="benefits">Fiber, antioxidants, natural sugars</td>
+<td><span class="calories-savings savings-30-39">33%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Pretzels (1 oz)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F4A460);">🥨</div></td>
+<td class="calories">110</td>
+<td>Baby Carrots with Hummus</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF8C00,#DEB887);">🥕</div></td>
+<td class="calories">80</td>
+<td class="benefits">Beta-carotene, fiber, plant protein</td>
+<td><span class="calories-savings savings-20-29">27%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Goldfish Crackers (1 bag)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FFD700,#FFA500);">🐟</div></td>
+<td class="calories">140</td>
+<td>Edamame (1/2 cup)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#90EE90);">🫛</div></td>
+<td class="calories">100</td>
+<td class="benefits">Complete protein, fiber, folate</td>
+<td><span class="calories-savings savings-20-29">29%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Animal Crackers (10)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#F4A460);">🍪</div></td>
+<td class="calories">130</td>
+<td>Strawberries with Yogurt Dip</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF69B4,#FFF8DC);">🍓</div></td>
+<td class="calories">100</td>
+<td class="benefits">Vitamin C, probiotics, antioxidants</td>
+<td><span class="calories-savings savings-20-29">23%</span></td>
+</tr>
+<tr class="row-20-29">
+<td>Fruit Gummies (1 pack)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#FF69B4,#FFB6C1);">🍬</div></td>
+<td class="calories">140</td>
+<td>Fresh Grapes (1 cup)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#9370DB,#DA70D6);">🍇</div></td>
+<td class="calories">100</td>
+<td class="benefits">Natural sugars, antioxidants, hydration</td>
+<td><span class="calories-savings savings-20-29">29%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Crackers with Peanut Butter</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#DEB887,#D2691E);">🥜</div></td>
+<td class="calories">190</td>
+<td>Celery with Almond Butter</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#228B22,#D2691E);">🌿</div></td>
+<td class="calories">150</td>
+<td class="benefits">More fiber, vitamin E, less processed</td>
+<td><span class="calories-savings savings-20-29">21%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Granola with Milk</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#D2691E,#FFF8DC);">🥣</div></td>
+<td class="calories">220</td>
+<td>Chia Seed Pudding</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#2F4F4F,#FFF8DC);">🥣</div></td>
+<td class="calories">180</td>
+<td class="benefits">Omega-3s, protein, fiber</td>
+<td><span class="calories-savings savings-10-19">18%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Mixed Nuts (1 oz)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#8B4513,#DEB887);">🥜</div></td>
+<td class="calories">170</td>
+<td>Sunflower Seeds (1 oz)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#2F4F4F,#F5DEB3);">🌻</div></td>
+<td class="calories">140</td>
+<td class="benefits">Vitamin E, magnesium, healthy fats</td>
+<td><span class="calories-savings savings-10-19">18%</span></td>
+</tr>
+<tr class="row-10-19">
+<td>Vanilla Wafers (5)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#F5DEB3,#DEB887);">🍪</div></td>
+<td class="calories">140</td>
+<td>Frozen Grapes (1 cup)</td>
+<td><div class="food-image" style="background:linear-gradient(45deg,#9370DB,#E6E6FA);">🍇</div></td>
+<td class="calories">100</td>
+<td class="benefits">Natural sweetness, antioxidants, refreshing</td>
+<td><span class="calories-savings savings-20-29">29%</span></td>
+</tr>
+<tr class="row-60-69">
+<td>Doritos (1 small bag)</td>
+<td></td>
+<td class="calories">240</td>
+<td>Air-popped Popcorn (3 cups)</td>
+<td></td>
+<td class="calories">90</td>
+<td class="benefits">Whole grain, low fat</td>
+<td><span class="calories-savings savings-60">63%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Snickers Bar</td>
+<td></td>
+<td class="calories">250</td>
+<td>Dates + Almonds</td>
+<td></td>
+<td class="calories">140</td>
+<td class="benefits">Natural sugar, healthy fats</td>
+<td><span class="calories-savings savings-40">44%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Chewy Granola Bar</td>
+<td></td>
+<td class="calories">200</td>
+<td>Hard-boiled Egg + Apple Slices</td>
+<td></td>
+<td class="calories">130</td>
+<td class="benefits">High protein, balanced sugar</td>
+<td><span class="calories-savings savings-40">35%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Cheese Nachos</td>
+<td></td>
+<td class="calories">330</td>
+<td>Baked Pita + Hummus</td>
+<td></td>
+<td class="calories">170</td>
+<td class="benefits">Less fat, more nutrients</td>
+<td><span class="calories-savings savings-40">48%</span></td>
+</tr>
+<tr class="row-50-59">
+<td>Milkshake</td>
+<td></td>
+<td class="calories">520</td>
+<td>Protein Shake + Frozen Banana</td>
+<td></td>
+<td class="calories">220</td>
+<td class="benefits">More nutrients, less sugar</td>
+<td><span class="calories-savings savings-50">58%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Oreos (3 cookies)</td>
+<td></td>
+<td class="calories">160</td>
+<td>Frozen Greek Yogurt Bar</td>
+<td></td>
+<td class="calories">100</td>
+<td class="benefits">Protein, calcium, low sugar</td>
+<td><span class="calories-savings savings-40">38%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Cinnamon Roll</td>
+<td></td>
+<td class="calories">390</td>
+<td>Almond Flour Banana Muffin</td>
+<td></td>
+<td class="calories">210</td>
+<td class="benefits">Lower sugar, healthy fat</td>
+<td><span class="calories-savings savings-40">46%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Hot Pocket</td>
+<td></td>
+<td class="calories">310</td>
+<td>Egg White + Veggie Wrap</td>
+<td></td>
+<td class="calories">180</td>
+<td class="benefits">High protein, low sodium</td>
+<td><span class="calories-savings savings-40">42%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Ritz Crackers + Cheese</td>
+<td></td>
+<td class="calories">270</td>
+<td>Carrot Sticks + Hummus</td>
+<td></td>
+<td class="calories">140</td>
+<td class="benefits">Fiber, healthy fats</td>
+<td><span class="calories-savings savings-40">48%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Twinkies (2)</td>
+<td></td>
+<td class="calories">260</td>
+<td>Oat Bites + Peanut Butter</td>
+<td></td>
+<td class="calories">150</td>
+<td class="benefits">Natural ingredients</td>
+<td><span class="calories-savings savings-40">42%</span></td>
+</tr>
+<tr class="row-40-49">
+<td>Sweetened Dried Fruit</td>
+<td></td>
+<td class="calories">220</td>
+<td>Unsweetened Dried Mango (1 oz)</td>
+<td></td>
+<td class="calories">140</td>
+<td class="benefits">No added sugar</td>
+<td><span class="calories-savings savings-40">36%</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%); color: white; padding: 30px; border-radius: 15px; text-align: center; margin-top: 40px;">
+<h3 style="font-size: 1.5rem; margin-bottom: 15px;">🎯 Quick Action Tips</h3>
+<p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 10px;">Start with the RED swaps (90-100% savings) for maximum impact!</p>
+<p style="font-size: 1rem; opacity: 0.8;">Remember: Every healthy swap you make is a step toward your weight loss goals. Focus on progress, not perfection!</p>
+</div>
+</div>
+</div>
+<script>
+        function showMeal(mealType) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Hide all meal sections
+            document.querySelectorAll('.meal-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected meal section(s)
+            if (mealType === 'all') {
+                document.querySelectorAll('.meal-section').forEach(section => {
+                    section.style.display = 'block';
+                });
+            } else {
+                document.getElementById(mealType).style.display = 'block';
+            }
+        }
+        
+        // Sort tables by calorie savings percentage on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const tables = document.querySelectorAll('.swap-table tbody');
+            
+            tables.forEach(tbody => {
+                const rows = Array.from(tbody.querySelectorAll('tr'));
+                
+                rows.sort((a, b) => {
+                    const aElement = a.querySelector('.calories-savings');
+                    const bElement = b.querySelector('.calories-savings');
+                    
+                    // Check if elements exist before trying to read textContent
+                    if (!aElement || !bElement) return 0;
+                    
+                    const aPercent = parseInt(aElement.textContent.replace('%', ''));
+                    const bPercent = parseInt(bElement.textContent.replace('%', ''));
+                    
+                    // Handle NaN values
+                    if (isNaN(aPercent) || isNaN(bPercent)) return 0;
+                    
+                    return bPercent - aPercent; // Sort descending (highest savings first)
+                });
+                
+                // Clear tbody and append sorted rows
+                tbody.innerHTML = '';
+                rows.forEach(row => tbody.appendChild(row));
+            });
+        });
+        
+        // Add hover effects for better interactivity
+        document.querySelectorAll('.swap-table tr').forEach(row => {
+            if (!row.querySelector('th')) { // Skip header rows
+                row.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.01)';
+                    this.style.boxShadow = '0 8px 25px rgba(0,0,0,0.15)';
+                    this.style.transition = 'all 0.3s ease';
+                    this.style.zIndex = '10';
+                    this.style.position = 'relative';
+                });
+                
+                row.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                    this.style.boxShadow = 'none';
+                    this.style.zIndex = 'auto';
+                    this.style.position = 'static';
+                });
+            }
+        });
+        
+        // Add click animation to toggle buttons
+        document.querySelectorAll('.toggle-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
